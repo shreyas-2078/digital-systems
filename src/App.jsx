@@ -24,7 +24,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07090F] text-slate-100">
+    <div className="min-h-screen bg-white text-slate-900">
       <Navbar onOpenBooking={() => setBookingOpen(true)} />
 
       <main>

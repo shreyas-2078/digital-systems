@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Layers } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { CASE_STUDIES } from '../data/siteData';
 
 const CATEGORIES = ['All', 'Cloud & FinTech', 'AI & Data', 'Cybersecurity', 'Enterprise SaaS'];
@@ -14,7 +14,7 @@ export default function WorkShowcase({ onOpenCaseStudy }) {
       : CASE_STUDIES.filter((c) => c.category === activeCategory);
 
   return (
-    <section id="work" className="relative border-t border-white/5 bg-[#090D16]/70 py-20 sm:py-28">
+    <section id="work" className="relative border-t border-slate-200/80 bg-[#FAF8F5] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <motion.div
@@ -24,13 +24,13 @@ export default function WorkShowcase({ onOpenCaseStudy }) {
             transition={{ duration: 0.5 }}
             className="max-w-2xl"
           >
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-600">
               Selected Case Studies
             </span>
-            <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-bold text-slate-900 sm:text-4xl">
               Proven Impact in Production
             </h2>
-            <p className="mt-3 text-base text-slate-400">
+            <p className="mt-3 text-base text-slate-600">
               Explore how our engineering pods transform latency, security posture, and AI throughput for global enterprises.
             </p>
           </motion.div>
@@ -45,14 +45,14 @@ export default function WorkShowcase({ onOpenCaseStudy }) {
                   type="button"
                   onClick={() => setActiveCategory(category)}
                   className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                    isActive ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                    isActive ? 'text-white' : 'text-slate-600 hover:text-orange-600'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="caseFilterPill"
                       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 rounded-xl bg-indigo-500/25 border border-indigo-400/40"
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 shadow-sm shadow-orange-500/25"
                     />
                   )}
                   <span className="relative z-10">{category}</span>
@@ -74,21 +74,21 @@ export default function WorkShowcase({ onOpenCaseStudy }) {
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35 }}
                 onClick={() => onOpenCaseStudy(study)}
-                className="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#0C1220] transition-all duration-300 hover:border-cyan-400/35 hover:shadow-2xl hover:shadow-indigo-950/50"
+                className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-orange-300 hover:shadow-2xl hover:shadow-orange-500/10"
               >
                 {/* Image Wrapper */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#07090F]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-orange-50">
                   <img
                     src={study.image}
                     alt={study.title}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C1220] via-[#0C1220]/25 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent" />
                   <div className="absolute left-4 top-4 flex items-center gap-2">
-                    <span className="rounded-lg border border-white/15 bg-[#07090F]/80 px-3 py-1 font-mono text-[11px] font-medium text-cyan-300 backdrop-blur-md">
+                    <span className="rounded-lg border border-orange-200 bg-white/95 px-3 py-1 font-mono text-[11px] font-semibold text-orange-600 backdrop-blur-md shadow-sm">
                       {study.category}
                     </span>
-                    <span className="rounded-lg border border-white/10 bg-[#07090F]/80 px-2.5 py-1 font-mono text-[11px] text-slate-300 backdrop-blur-md">
+                    <span className="rounded-lg border border-slate-200 bg-white/90 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 backdrop-blur-md">
                       {study.year}
                     </span>
                   </div>
@@ -98,30 +98,30 @@ export default function WorkShowcase({ onOpenCaseStudy }) {
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="font-mono text-xs uppercase tracking-wider text-indigo-300">
+                      <p className="font-mono text-xs font-semibold uppercase tracking-wider text-orange-600">
                         {study.client}
                       </p>
-                      <h3 className="mt-1 font-display text-xl font-bold text-white group-hover:text-cyan-200 transition-colors">
+                      <h3 className="mt-1 font-display text-xl font-bold text-slate-900 group-hover:text-orange-600 transition-colors">
                         {study.title}
                       </h3>
                     </div>
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition group-hover:bg-cyan-500 group-hover:text-slate-950">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {study.summary}
                   </p>
 
                   {/* Metrics Row */}
-                  <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/10 pt-5">
+                  <div className="mt-6 grid grid-cols-3 gap-3 border-t border-slate-100 pt-5">
                     {study.metrics.map((m) => (
                       <div key={m.label}>
-                        <p className="font-display text-lg font-bold text-white sm:text-xl">
+                        <p className="font-display text-lg font-bold text-slate-900 sm:text-xl">
                           {m.value}
                         </p>
-                        <p className="text-[11px] text-slate-400">{m.label}</p>
+                        <p className="text-[11px] font-medium text-slate-500">{m.label}</p>
                       </div>
                     ))}
                   </div>

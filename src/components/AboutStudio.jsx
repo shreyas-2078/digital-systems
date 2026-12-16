@@ -25,7 +25,7 @@ export default function AboutStudio({ onOpenBooking }) {
   return (
     <section
       id="about"
-      className="relative border-t border-white/5 bg-[#090D16]/70 py-20 sm:py-28"
+      className="relative border-t border-slate-200/80 bg-[#FAF8F5] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -37,24 +37,24 @@ export default function AboutStudio({ onOpenBooking }) {
             transition={{ duration: 0.65 }}
             className="lg:col-span-6"
           >
-            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0B101B] p-2 shadow-2xl">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-2.5 shadow-xl shadow-orange-500/10">
               <div className="relative overflow-hidden rounded-xl aspect-[16/10]">
                 <img
                   src="/images/engineering-studio.jpg"
-                  alt="Axiom Engineering Studio at Twilight"
+                  alt="Axiom Engineering Studio"
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07090F]/85 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl border border-white/10 bg-[#07090F]/80 px-4 py-3 backdrop-blur-md">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl border border-white/60 bg-white/90 px-4 py-3 backdrop-blur-md shadow-lg">
                   <div>
-                    <p className="text-xs font-semibold text-white">
+                    <p className="text-xs font-bold text-slate-900">
                       {BRAND.fullName} Studio
                     </p>
-                    <p className="font-mono text-[11px] text-slate-400">
+                    <p className="font-mono text-[11px] text-slate-500">
                       {BRAND.hq}
                     </p>
                   </div>
-                  <span className="rounded-lg bg-indigo-500/20 px-2.5 py-1 font-mono text-[11px] font-semibold text-indigo-300">
+                  <span className="rounded-lg bg-orange-500 px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
                     110+ Engineers
                   </span>
                 </div>
@@ -70,32 +70,32 @@ export default function AboutStudio({ onOpenBooking }) {
             transition={{ duration: 0.65 }}
             className="lg:col-span-6"
           >
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-600">
               About Axiom
             </span>
-            <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-bold text-slate-900 sm:text-4xl">
               Built by Systems Architects Who Ship Under Pressure
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300">
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
               We founded Axiom to close the gap between strategy consultancies that only draw slides and dev shops that accumulate technical debt. Our teams embed like co-founders—owning architecture, security, design, and production reliability end-to-end.
             </p>
 
-            <div className="mt-8 space-y-5">
+            <div className="mt-8 space-y-4">
               {PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
                   <div
                     key={pillar.title}
-                    className="flex gap-4 rounded-xl border border-white/5 bg-white/[0.02] p-4 transition hover:border-white/15"
+                    className="flex gap-4 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs transition hover:border-orange-300"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-300">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-600 border border-orange-200">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-semibold text-white">
+                      <h3 className="font-display text-base font-bold text-slate-900">
                         {pillar.title}
                       </h3>
-                      <p className="mt-1 text-sm text-slate-400">{pillar.desc}</p>
+                      <p className="mt-1 text-sm text-slate-600">{pillar.desc}</p>
                     </div>
                   </div>
                 );
@@ -106,7 +106,7 @@ export default function AboutStudio({ onOpenBooking }) {
               <button
                 type="button"
                 onClick={() => onOpenBooking()}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-cyan-200 cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-orange-600 transition hover:text-orange-700 cursor-pointer"
               >
                 Meet our principal engineering leads
                 <ArrowUpRight className="h-4 w-4" />

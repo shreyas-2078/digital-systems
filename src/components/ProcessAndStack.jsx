@@ -7,7 +7,7 @@ export default function ProcessAndStack() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section id="process" className="relative py-20 sm:py-28">
+    <section id="process" className="relative bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -17,13 +17,13 @@ export default function ProcessAndStack() {
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-600">
             Delivery Architecture
           </span>
-          <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-bold text-slate-900 sm:text-4xl">
             From Blueprint to Production in Predictable Sprints
           </h2>
-          <p className="mt-4 text-base text-slate-400">
+          <p className="mt-4 text-base text-slate-600">
             No black boxes. Every milestone produces live staging builds, automated security checks, and observable performance benchmarks.
           </p>
         </motion.div>
@@ -43,39 +43,45 @@ export default function ProcessAndStack() {
                 onMouseEnter={() => setActiveStep(idx)}
                 className={`relative cursor-pointer rounded-2xl border p-6 transition-all duration-300 ${
                   isSelected
-                    ? 'border-cyan-400/50 bg-gradient-to-b from-indigo-500/15 to-[#0B101B] shadow-xl shadow-indigo-950/40'
-                    : 'border-white/10 bg-[#0B101B]/60 hover:border-white/20'
+                    ? 'border-orange-400 bg-gradient-to-b from-orange-50/90 to-white shadow-xl shadow-orange-500/10'
+                    : 'border-slate-200 bg-white hover:border-orange-200'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span
                     className={`font-mono text-sm font-bold ${
-                      isSelected ? 'text-cyan-300' : 'text-slate-500'
+                      isSelected ? 'text-orange-600' : 'text-slate-400'
                     }`}
                   >
                     PHASE {item.step}
                   </span>
-                  <span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
+                  <span
+                    className={`rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+                      isSelected
+                        ? 'border-orange-200 bg-orange-100/70 text-orange-700'
+                        : 'border-slate-200 bg-slate-50 text-slate-600'
+                    }`}
+                  >
                     {item.duration}
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-display text-lg font-bold text-white">
+                <h3 className="mt-4 font-display text-lg font-bold text-slate-900">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                   {item.description}
                 </p>
 
-                <div className="mt-5 space-y-2 border-t border-white/10 pt-4">
+                <div className="mt-5 space-y-2 border-t border-slate-100 pt-4">
                   {item.artifacts.map((artifact) => (
                     <div
                       key={artifact}
-                      className="flex items-center gap-2 text-xs text-slate-300"
+                      className="flex items-center gap-2 text-xs font-medium text-slate-700"
                     >
                       <CheckCircle2
                         className={`h-3.5 w-3.5 shrink-0 ${
-                          isSelected ? 'text-cyan-400' : 'text-slate-500'
+                          isSelected ? 'text-orange-500' : 'text-slate-400'
                         }`}
                       />
                       <span>{artifact}</span>
@@ -89,19 +95,19 @@ export default function ProcessAndStack() {
 
         {/* Tech Stack Marquee */}
         <div className="mt-20">
-          <div className="mb-6 flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-slate-400">
-            <Layers className="h-3.5 w-3.5 text-indigo-400" />
+          <div className="mb-6 flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <Layers className="h-3.5 w-3.5 text-orange-500" />
             <span>Production Engineering Stack</span>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B101B]/80 py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#FAF8F5] py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
             <div className="animate-marquee flex items-center gap-4">
               {[...TECH_STACK, ...TECH_STACK].map((tech, idx) => (
                 <div
                   key={`${tech}-${idx}`}
-                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-xs font-medium text-slate-200 whitespace-nowrap transition-colors hover:border-cyan-400/40 hover:text-cyan-200"
+                  className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 font-mono text-xs font-semibold text-slate-700 shadow-xs whitespace-nowrap transition-colors hover:border-orange-300 hover:text-orange-600"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
                   {tech}
                 </div>
               ))}

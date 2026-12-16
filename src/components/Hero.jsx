@@ -17,7 +17,7 @@ function AnimatedCounter({ value, suffix, decimals = 0 }) {
 
   useEffect(() => {
     if (!isInView) return;
-    let start = 0;
+    const start = 0;
     const duration = 1400;
     const startTime = performance.now();
 
@@ -64,18 +64,18 @@ const itemVariants = {
 
 export default function Hero({ onOpenBooking }) {
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
-      {/* Architectural Grid + Ambient Glows */}
-      <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_80%)]" />
+    <section className="relative overflow-hidden bg-white pt-28 pb-16 sm:pt-36 sm:pb-24">
+      {/* Light Architectural Grid + Warm Orange Ambient Aura */}
+      <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-80 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_82%)]" />
       <motion.div
-        animate={{ opacity: [0.35, 0.55, 0.35], scale: [1, 1.08, 1] }}
+        animate={{ opacity: [0.45, 0.7, 0.45], scale: [1, 1.07, 1] }}
         transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -top-24 left-1/4 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-[120px]"
+        className="pointer-events-none absolute -top-32 right-1/4 h-[500px] w-[500px] rounded-full bg-orange-400/15 blur-[110px]"
       />
       <motion.div
-        animate={{ opacity: [0.25, 0.45, 0.25], scale: [1, 1.1, 1] }}
+        animate={{ opacity: [0.35, 0.55, 0.35], scale: [1, 1.08, 1] }}
         transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-        className="pointer-events-none absolute top-32 right-0 h-[420px] w-[420px] rounded-full bg-cyan-500/15 blur-[120px]"
+        className="pointer-events-none absolute top-40 -left-24 h-[420px] w-[420px] rounded-full bg-amber-300/20 blur-[110px]"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -87,17 +87,20 @@ export default function Hero({ onOpenBooking }) {
             animate="visible"
             className="lg:col-span-6"
           >
-            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-medium text-cyan-300 backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
+            <motion.div
+              variants={itemVariants}
+              className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-semibold text-orange-700"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-orange-500" />
               <span>SOC 2 Type II • Cloud, AI & Enterprise Engineering</span>
             </motion.div>
 
             <motion.h1
               variants={itemVariants}
-              className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl"
+              className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"
             >
               We Engineer{' '}
-              <span className="bg-gradient-to-r from-cyan-300 via-indigo-300 to-violet-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-orange-500 via-orange-600 to-amber-500 bg-clip-text text-transparent">
                 Mission-Critical
               </span>{' '}
               Software & AI Systems.
@@ -105,7 +108,7 @@ export default function Hero({ onOpenBooking }) {
 
             <motion.p
               variants={itemVariants}
-              className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
+              className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg"
             >
               Axiom partners with ambitious enterprises and high-growth technology leaders to design, build, and scale resilient cloud platforms, applied AI copilots, and high-craft digital products.
             </motion.p>
@@ -116,7 +119,7 @@ export default function Hero({ onOpenBooking }) {
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onOpenBooking()}
-                className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-indigo-500 via-indigo-500 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-indigo-500/25 transition hover:brightness-110 cursor-pointer"
+                className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:brightness-105 cursor-pointer"
               >
                 Start Your Project
                 <ArrowRight className="h-4 w-4" />
@@ -124,7 +127,7 @@ export default function Hero({ onOpenBooking }) {
 
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 backdrop-blur-md transition hover:border-white/25 hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-orange-300 hover:bg-orange-50/50"
               >
                 Explore Case Studies
               </a>
@@ -133,18 +136,18 @@ export default function Hero({ onOpenBooking }) {
             {/* Trust Bullet Points */}
             <motion.div
               variants={itemVariants}
-              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-400"
+              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600"
             >
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                <CheckCircle2 className="h-4 w-4 text-orange-500" />
                 100% IP Ownership
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                <CheckCircle2 className="h-4 w-4 text-orange-500" />
                 Senior Principal Pods
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                <CheckCircle2 className="h-4 w-4 text-orange-500" />
                 14-Day Kickoff SLA
               </span>
             </motion.div>
@@ -157,45 +160,47 @@ export default function Hero({ onOpenBooking }) {
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
             className="relative lg:col-span-6"
           >
-            <div className="relative rounded-2xl border border-white/15 bg-[#0D1322]/80 p-2 shadow-2xl shadow-indigo-950/50 backdrop-blur-xl">
+            <div className="relative rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-2xl shadow-orange-500/10">
               {/* Top window chrome bar */}
-              <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">
+              <div className="flex items-center justify-between border-b border-slate-100 px-3 py-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-orange-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
                 </div>
                 <span className="font-mono text-[11px] text-slate-400">
                   axiom-core://production-mesh-v4
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-orange-600 border border-orange-200">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-500" />
                   LIVE
                 </span>
               </div>
 
               {/* Hero Image Container */}
-              <div className="relative mt-2 overflow-hidden rounded-xl aspect-[16/10] bg-[#07090F]">
+              <div className="relative mt-2 overflow-hidden rounded-xl aspect-[16/10] bg-orange-50/40">
                 <img
                   src="/images/hero-architecture.jpg"
                   alt="Axiom Distributed Cloud and AI Architecture"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090F]/85 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/55 via-transparent to-transparent" />
 
                 {/* Bottom Overlay Bar inside visual */}
-                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#07090F]/80 px-4 py-2.5 backdrop-blur-md">
+                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/60 bg-white/90 px-4 py-2.5 backdrop-blur-md shadow-lg">
                   <div className="flex items-center gap-2.5">
-                    <Cpu className="h-4 w-4 text-cyan-400" />
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-white">
+                      <Cpu className="h-4 w-4" />
+                    </div>
                     <div>
-                      <p className="text-xs font-semibold text-white">Multi-Region Kubernetes Mesh</p>
-                      <p className="font-mono text-[10px] text-slate-400">us-east • ap-south • eu-central</p>
+                      <p className="text-xs font-bold text-slate-900">Multi-Region Kubernetes Mesh</p>
+                      <p className="font-mono text-[10px] text-slate-500">us-east • ap-south • eu-central</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 font-mono text-xs">
-                    <span className="text-emerald-400">P99: 18ms</span>
-                    <span className="text-slate-500">|</span>
-                    <span className="text-cyan-300">Zero Trust</span>
+                  <div className="flex items-center gap-3 font-mono text-xs font-semibold">
+                    <span className="text-orange-600">P99: 18ms</span>
+                    <span className="text-slate-300">|</span>
+                    <span className="text-slate-700">Zero Trust</span>
                   </div>
                 </div>
               </div>
@@ -207,14 +212,14 @@ export default function Hero({ onOpenBooking }) {
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
               className="glass-card absolute -left-3 -bottom-6 hidden rounded-xl p-3.5 sm:flex items-center gap-3 md:-left-8"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-50 text-orange-600 border border-orange-200">
                 <Activity className="h-5 w-5" />
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                   System Uptime
                 </p>
-                <p className="font-display text-lg font-bold text-white">99.994%</p>
+                <p className="font-display text-lg font-bold text-slate-900">99.994%</p>
               </div>
             </motion.div>
 
@@ -224,14 +229,14 @@ export default function Hero({ onOpenBooking }) {
               transition={{ duration: 6.2, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
               className="glass-card absolute -right-2 -top-5 hidden rounded-xl p-3.5 sm:flex items-center gap-3 md:-right-6"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-300">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500 text-white shadow-sm">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                   Security Posture
                 </p>
-                <p className="font-display text-sm font-bold text-white">SOC 2 + ISO 27001</p>
+                <p className="font-display text-sm font-bold text-slate-900">SOC 2 + ISO 27001</p>
               </div>
             </motion.div>
           </motion.div>
@@ -243,18 +248,20 @@ export default function Hero({ onOpenBooking }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.6 }}
-          className="mt-20 grid grid-cols-2 gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-md md:grid-cols-4 md:divide-x md:divide-white/10"
+          className="mt-20 grid grid-cols-2 gap-4 rounded-2xl border border-orange-100 bg-gradient-to-br from-orange-50/70 via-white to-amber-50/40 p-6 shadow-sm md:grid-cols-4 md:divide-x md:divide-orange-200/60"
         >
           {HERO_METRICS.map((metric) => (
             <div key={metric.label} className="px-2 text-center md:px-6">
-              <div className="font-display text-3xl font-bold text-white sm:text-4xl">
-                <AnimatedCounter
-                  value={metric.value}
-                  suffix={metric.suffix}
-                  decimals={metric.decimals}
-                />
+              <div className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">
+                <span className="text-orange-600">
+                  <AnimatedCounter
+                    value={metric.value}
+                    suffix={metric.suffix}
+                    decimals={metric.decimals}
+                  />
+                </span>
               </div>
-              <p className="mt-1.5 text-xs font-medium text-slate-400 sm:text-sm">
+              <p className="mt-1.5 text-xs font-medium text-slate-600 sm:text-sm">
                 {metric.label}
               </p>
             </div>
@@ -262,12 +269,12 @@ export default function Hero({ onOpenBooking }) {
         </motion.div>
 
         {/* Client Logo Marquee */}
-        <div className="mt-14 overflow-hidden border-y border-white/5 py-5 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+        <div className="mt-14 overflow-hidden border-y border-slate-200/80 py-5 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
           <div className="animate-marquee flex items-center gap-12">
             {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((logo, idx) => (
               <span
                 key={`${logo}-${idx}`}
-                className="font-display text-sm font-semibold tracking-[0.22em] text-slate-500 transition-colors hover:text-slate-300 whitespace-nowrap"
+                className="font-display text-sm font-semibold tracking-[0.22em] text-slate-400 transition-colors hover:text-orange-600 whitespace-nowrap"
               >
                 {logo}
               </span>
